@@ -19,22 +19,33 @@ class Solution(StrSplitSolution):
         self.use_test_data = True
         start = 50
         count = 0
+        big_turns = 0
         for i in range(len(self.input)):
+            rounds = 0
             if "L" in self.input[i]:
                 number = int(self.input[i].strip("L"))
+                if number > 100:
+                    rounds= int(number/100)
+                    number = number - (100*rounds)
                 if (start-number) >= 0:
                     start -=number
                 else:
                     start = 100 -(number - start)
             elif "R" in self.input[i]:
                 number = int(self.input[i].strip("R"))
+                if number > 100:
+                    rounds= int(number/100)
+                    number = number - (100*rounds)
                 if (start+number) <= 99:
                     start += number
                 else:
                     start=(start+number)-100
             if start ==0:
                 count +=1
-        print(f"I found {count} zeros")
+            if rounds >1:
+                # print(f"In inut {self.input[i]} i added {rounds} counts")
+                big_turns +=rounds
+        print(f"I found {count} zeros we are in {start} and there were {big_turns} rounds")
 
     # @answer(1234)
     def part_2(self) -> int:
