@@ -8,15 +8,34 @@ from ...base import StrSplitSolution, answer
 class Solution(StrSplitSolution):
     _year = 2025
     _day = 1
+    Max_number = 99
+    Min_number = 0
+
+    def show_input(self):
+        print(f"\n{self.input} (type: {type(self.input)})\n")
 
     # @answer(1234)
     def part_1(self) -> int:
-        pass
+        self.use_test_data = True
+        start = 50
+        count = 0
+        for i in range(len(self.input)):
+            if "L" in self.input[i]:
+                number = int(self.input[i].strip("L"))
+                if (start-number) >= 0:
+                    start -=number
+                else:
+                    start = 100 -(number - start)
+            elif "R" in self.input[i]:
+                number = int(self.input[i].strip("R"))
+                if (start+number) <= 99:
+                    start += number
+                else:
+                    start=(start+number)-100
+            if start ==0:
+                count +=1
+        print(f"I found {count} zeros")
 
     # @answer(1234)
     def part_2(self) -> int:
         pass
-
-    # @answer((1234, 4567))
-    # def solve(self) -> tuple[int, int]:
-    #     pass
